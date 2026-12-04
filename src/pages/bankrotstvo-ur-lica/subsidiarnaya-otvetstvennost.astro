@@ -105,7 +105,8 @@ const faq = [
         </div>
         <div class="lp-card">
           <p class="lp-k">Ст. 61.10 закона о банкротстве</p>
-          <h3 class="lp-h3">Кого могут привлечь</h3>
+          <h3 class="lp-h3">Кого могут привлечь: КДЛ</h3>
+          <p class="lp-t is-dark kdl-t">{nb('КДЛ — контролирующее должника лицо. Так закон называет того, кто мог давать компании обязательные указания или иначе определять её действия, в том числе сделки и их условия')}</p>
           <ul class="lp-signs">
             {who.map((t) => <li><span class="lp-sq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>{nb(t)}</span></li>)}
           </ul>
@@ -153,6 +154,7 @@ const faq = [
 </Page>
 
 <style>
+  .lp-t.kdl-t { margin-top: 0.75rem; color: #5f646d; }
   .lp-two { display: grid; gap: clamp(0.75rem, 1.4vw, 1.25rem); }
   @media (min-width: 768px) { .lp-two { grid-template-columns: 1fr 1fr; } }
   .lp-card { display: flex; flex-direction: column; padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: 18px; background: #fff; color: #1d1e21; }

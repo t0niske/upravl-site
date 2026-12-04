@@ -9,8 +9,8 @@ import { nb } from '../data/typo';
 const homeItems = [
   {
     href: '/bankrotstvo-fizicheskih-lic/',
-    title: 'Банкротство через суд',
-    text: 'Для долгов от 500 000 ₽, или меньше, если платить уже нечем. Суд списывает долги, а я веду процедуру от сбора документов до завершения дела',
+    title: 'Банкротство гражданина',
+    text: 'Гражданин обязан обратиться в арбитражный суд с заявлением, если долг от 500 000 ₽ и расплатиться со всеми кредиторами невозможно или не хватает имущества. Срок — 30 рабочих дней с того дня, когда он узнал или должен был узнать об этом',
   },
   {
     href: '/bankrotstvo-ip/',
@@ -41,7 +41,7 @@ const homeItems = [
 
 /** Те же стили на страницах услуг (26.11.2026): свой заголовок и список; пункты без href — без ссылки и плюса. */
 type Item = { href?: string; title: string; text?: string };
-interface Props { id?: string; chip?: string; title?: string; lead?: string; btnHref?: string; btnLabel?: string; items?: Item[]; bg?: 'white' | 'grey' }
+interface Props { id?: string; chip?: string; title?: string; lead?: string; btnHref?: string; btnLabel?: string; items?: Item[]; bg?: 'white' | 'grey'; warning?: boolean }
 const {
   id = 'uslugi',
   chip = 'Услуги',
@@ -49,6 +49,7 @@ const {
   lead = 'Первая консультация бесплатна. Разберём долги и имущество, и я скажу, какая процедура вам подходит и что будет дальше',
   btnHref = '#proverka',
   btnLabel = 'Обсудить моё дело',
+  warning = false,
   items = homeItems as Item[],
   bg = 'white',
 } = Astro.props;
@@ -68,6 +69,7 @@ const hid = `${id}-title`;
       <h2 id={hid} class="sv-title">{nb(title)}</h2>
       {lead && <p class="sv-lead">{nb(lead)}</p>}
       <a href={btnHref} class="sv-btn">{btnLabel}</a>
+      {warning && <p class="sv-warn">{nb('Банкротство влечет негативные последствия, в том числе ограничения на получение кредита и повторное банкротство в течение пяти лет. Предварительно обратитесь к своему кредитору и в МФЦ.')}</p>}
     </div>
 
     <ol class="sv-list">
@@ -103,6 +105,7 @@ const hid = `${id}-title`;
   .is-grey .sv-chip { background: #fff; }
   .is-grey .sv-list, .is-grey .sv-list > li { border-color: #d9dce1; }
   .sv-side { align-self: start; }
+  .sv-warn { max-width: 34rem; margin-top: 1.25rem; font-size: 0.9375rem; line-height: 1.5; color: #5f646d; }
   @media (min-width: 1024px) {
     .sv-side { position: sticky; top: 6.75rem; }
   }

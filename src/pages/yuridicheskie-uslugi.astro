@@ -8,7 +8,7 @@ import { law, rub, pricing } from '../data/site';
 import heroBg from '../assets/ceny/hero-bg.jpg';
 
 const url = '/yuridicheskie-uslugi/';
-const description = 'Цены на юруслуги в Томске: банкротство гражданина под ключ от 125 000 ₽, иск в арбитраж от 10 000 ₽, суд от 15 000 ₽. Консультация бесплатно.';
+const description = 'Цены на юруслуги в Томске: сопровождение банкротства гражданина от 125 000 ₽, иск в арбитраж от 10 000 ₽, суд от 15 000 ₽. Консультация бесплатно.';
 const offerCatalog = {
   '@type': 'OfferCatalog',
   name: 'Юридические услуги',
@@ -19,7 +19,7 @@ const offerCatalog = {
 // подписи к разделам прайса
 const groupLead: Record<string, string> = {
   konsultacii: 'Устная консультация бесплатна. Письменная — с анализом документов и правовой позицией',
-  bankrotstvo: 'Сопровождение под ключ и отдельные услуги для граждан, компаний и кредиторов',
+  bankrotstvo: 'Юридическое сопровождение и отдельные услуги для граждан, компаний и кредиторов',
   'arbitrazhnyj-sud': 'Споры с участием организаций и ИП, кроме дел о банкротстве',
   'sudy-obshchej-yurisdikcii': 'Споры граждан в районных и областных судах',
 };
@@ -41,7 +41,7 @@ const extra = [
   heroBg={heroBg}
   schema={[offerCatalog]}
   related={[
-    { href: '/bankrotstvo-fizicheskih-lic/', label: 'Банкротство физических лиц', text: 'Что входит в сопровождение под ключ.' },
+    { href: '/bankrotstvo-fizicheskih-lic/', label: 'Банкротство физических лиц', text: 'Что входит в юридическое сопровождение.' },
     { href: '/bankrotstvo-ur-lica/', label: 'Банкротство ООО', text: 'Процедуры и риски для директора.' },
     { href: '/bankrotstvo-ur-lica/kreditoram/', label: 'Кредиторам', text: 'Возврат долга через банкротство должника.' },
   ]}
@@ -80,12 +80,12 @@ const extra = [
     </LpSection>
 
     <!-- Обязательные расходы -->
-    <LpSection id="rashody" chip="Расходы" title="Обязательные расходы по закону" lead={`Депозит ${rub(law.fuDeposit)} уже учтён в итоговой сумме банкротства гражданина «от ${rub(pricing.citizenTurnkey + law.fuDeposit)}». Остальное оплачивается по факту и зависит от дела`}>
+    <LpSection id="rashody" chip="Расходы" title="Обязательные расходы по закону" lead={`Вознаграждение финансового управляющего ${rub(law.fuDeposit)} уже учтено в итоговой сумме банкротства гражданина «от ${rub(pricing.citizenTurnkey + law.fuDeposit)}». Остальное оплачивается по факту и зависит от дела`}>
       <div class="lp-two">
         <div class="lp-card lp-blue">
           <p class="lp-k">{`Уже входит в итог от ${rub(pricing.citizenTurnkey + law.fuDeposit)}`}</p>
           <p class="lp-big tnum">{rub(law.fuDeposit)}</p>
-          <p class="lp-t">{nb('Депозит на вознаграждение финансового управляющего в деле о банкротстве гражданина. Вносится на депозит суда после того, как суд принял заявление, до заседания о его обоснованности')}</p>
+          <p class="lp-t">{nb('Вознаграждение финансового управляющего в деле о банкротстве гражданина. Вносится на депозит суда после того, как суд принял заявление, до заседания о его обоснованности')}</p>
           <p class="bl-foot">{nb(`Если в процедуре продают имущество, управляющий по закону получает ещё ${law.fuPercent} % от вырученной суммы`)}</p>
         </div>
         <div class="lp-card">

@@ -15,11 +15,11 @@ interface Props { title?: string; tiles?: Tile[]; totalLabel?: string; totalSum?
 const {
   title = 'Сколько стоит банкротство гражданина',
   tiles = [
-    ['юридическое сопровождение под ключ', pricing.citizenTurnkey, true],
-    ['депозит на вознаграждение финансового управляющего', law.fuDeposit],
+    ['юридическое сопровождение', pricing.citizenTurnkey, true],
+    ['вознаграждение финансового управляющего', law.fuDeposit],
     ['в месяц — рассрочка', pricing.citizenInstallmentFrom, true],
   ],
-  totalLabel = 'Итого с депозитом',
+  totalLabel = 'Итого с вознаграждением управляющего',
   totalSum,
   tag = 'можно частями',
   incTitle = 'Что входит в сопровождение',

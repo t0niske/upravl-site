@@ -21,6 +21,7 @@ const nameBadge = portrait && !Astro.url.pathname.endsWith('/ob-upravlyayushchem
 
 <section class={`pt relative z-40 isolate overflow-hidden text-white${portrait ? ' has-portrait' : ''}${bg ? ' has-bg' : ' no-img'}`}>
   <div class="pt-bg absolute inset-0 -z-10" aria-hidden="true">
+    {bg && portrait && <Image src={bg} alt="" widths={[960]} sizes="60vw" class="pt-mirror" loading="eager" />}
     {bg && <Image src={bg} alt="" widths={[960, 1600, 2400]} sizes="100vw" class="pt-court" style={bgPos ? `object-position:${bgPos}` : undefined} loading="eager" />}
   </div>
   <div class="mx-auto w-full max-w-[100rem] px-4 sm:px-[3.25rem]">
@@ -59,11 +60,28 @@ const nameBadge = portrait && !Astro.url.pathname.endsWith('/ob-upravlyayushchem
   .pt { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
   .pt-bg { background: linear-gradient(155deg, #1b2a45 0%, #13284a 40%, #0c3466 75%, #0b3d78 100%); }
   .pt-court { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 60%; opacity: 0.8; }
+  /* с портретом (04.12.2026): у фонов слева пустая тёмная стена, и рядом с фото это выглядело однотонной заливкой.
+     Под левую часть кладём зеркальную размытую копию той же сцены: свет и блики продолжаются за текстом */
+  .pt-mirror {
+    position: absolute; inset: 0 auto 0 0; width: 70%; height: 100%; object-fit: cover; object-position: 100% 60%;
+    transform: scaleX(-1); filter: blur(28px) saturate(1.1); opacity: 0.75;
+    -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 0%, #000 55%, transparent 100%);
+  }
+  .has-portrait .pt-court {
+    -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 55%);
+    mask-image: linear-gradient(90deg, transparent 20%, #000 55%);
+  }
   .pt-bg::after {
     content: ''; position: absolute; inset: 0;
     background:
       /* плавнее (26.11.2026): больше точек, чтобы не было видно края между тёмной частью и фото */
       linear-gradient(90deg, rgb(16 34 64 / 0.96) 0%, rgb(16 34 64 / 0.9) 35%, rgb(16 34 64 / 0.72) 55%, rgb(16 34 64 / 0.5) 75%, rgb(16 34 64 / 0.35) 100%),
+      linear-gradient(0deg, rgb(11 40 80 / 0.5) 0%, transparent 40%);
+  }
+  .has-portrait.has-bg .pt-bg::after {
+    background:
+      linear-gradient(90deg, rgb(16 34 64 / 0.82) 0%, rgb(16 34 64 / 0.7) 40%, rgb(16 34 64 / 0.45) 65%, rgb(16 34 64 / 0.3) 100%),
       linear-gradient(0deg, rgb(11 40 80 / 0.5) 0%, transparent 40%);
   }
   .pt-crumbs { margin-top: clamp(1.5rem, 3vw, 2.5rem); font-size: 0.9375rem; }

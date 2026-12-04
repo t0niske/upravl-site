@@ -103,7 +103,7 @@ const messengers = [
 
   <div class="flex items-center gap-2 lg:gap-3">
     <div class="mr-1 hidden flex-col items-start leading-tight md:flex 2xl:mr-4">
-      <a href={contacts.phoneHref} class="tnum whitespace-nowrap text-[1rem] font-semibold text-white no-underline transition-opacity hover:opacity-80 2xl:text-[1.125rem]">{contacts.phone}</a>
+      <a href={contacts.phone2Href} class="tnum whitespace-nowrap text-[1rem] font-semibold text-white no-underline transition-opacity hover:opacity-80 2xl:text-[1.125rem]">{contacts.phone2}</a>
       <span class="mt-1 whitespace-nowrap text-[0.8125rem] text-white/85 2xl:text-[0.875rem]">{contacts.hoursDays}</span>
       <span class="whitespace-nowrap text-[0.8125rem] text-white/85 2xl:text-[0.875rem]">{contacts.hoursNote}</span>
     </div>
@@ -164,7 +164,7 @@ const messengers = [
           </a>
         ))}
       </div>
-      <a href={contacts.phoneHref} class="m-phone tnum">{contacts.phone}</a>
+      <a href={contacts.phone2Href} class="m-phone tnum">{contacts.phone2}</a>
       <p class="m-hours">{nb(`${contacts.hoursDays}, ${contacts.hoursNote}`)}</p>
     </div>
   </nav>
