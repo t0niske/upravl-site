@@ -1,38 +1,40 @@
 ---
-import Base from '../../layouts/Base.astro';
-import LeadForm from '../../components/LeadForm.astro';
+import Page from '../../layouts/Page.astro';
 import { SITE_URL } from '../../data/site';
 import { articles, fmtDate } from '../../data/articles';
+import { nb } from '../../data/typo';
 
-const fmt = fmtDate;
 const collection = {
   '@type': 'CollectionPage',
   url: `${SITE_URL}/stati/`,
   name: 'Статьи о банкротстве',
   hasPart: articles.map((a) => ({ '@type': 'Article', headline: a.title, url: `${SITE_URL}${a.href}` })),
 };
+// последняя карточка занимает остаток ряда, чтобы не было пустоты (сетка — 3 колонки)
+const rest = articles.length % 3;
+const lastSpan = rest === 1 ? 'md:col-span-3' : rest === 2 ? 'md:col-span-2' : '';
 ---
 
-<Base
+<Page
   title="Статьи о банкротстве граждан и организаций"
-  description="Разборы по закону о банкротстве в редакции 2026 года: мифы о банкротстве граждан, роль арбитражного управляющего, субсидиарная ответственность."
+  description="Разборы по закону о банкротстве в редакции 2026 года: ипотека, автокредит, супруги, поручители, документы, последствия и мифы."
+  h1="Статьи о банкротстве"
   crumbs={[{ name: 'Все о банкротстве', href: '/stati/' }]}
   schema={[collection]}
+  blog={false}
 >
-  <section class="wrap pt-6 md:pt-10">
-    <h1>Статьи о банкротстве</h1>
-    <p class="lead-answer mt-6 max-w-[46rem]">Разборы частых вопросов по закону о банкротстве. Тексты обновлены в ноябре 2026 года с учётом изменений закона.</p>
-    <ul class="mt-10 grid gap-5 md:grid-cols-3">
-      {articles.map((a) => (
-        <li>
+  <Fragment slot="lead"><p>{nb('Разборы частых вопросов по закону о банкротстве. Тексты подготовлены в ноябре и декабре 2026 года с учётом изменений закона')}</p></Fragment>
+  <section slot="after" class="mx-auto w-full max-w-[100rem] px-4 py-12 sm:px-[3.25rem] md:py-20" aria-label="Список статей">
+    <ul class="grid gap-5 md:grid-cols-3">
+      {articles.map((a, i) => (
+        <li class={i === articles.length - 1 ? lastSpan : undefined}>
           <article class="flex h-full flex-col rounded-[14px] border border-line bg-card p-6">
-            <h2 class="text-[1.3rem]"><a href={a.href} class="no-underline transition-colors hover:text-ink-2">{a.title}</a></h2>
-            <p class="mt-3 text-[0.97rem] text-muted">{a.text}</p>
-            <p class="mt-auto pt-4 text-sm text-muted">Обновлено <time datetime={a.updated}>{fmt(a.updated)}</time></p>
+            <h2 class="text-[1.3rem]"><a href={a.href} class="no-underline transition-colors hover:text-ink-2">{nb(a.title)}</a></h2>
+            <p class="mt-3 text-[0.97rem] text-muted">{nb(a.text.replace(/\.$/, ''))}</p>
+            <p class="mt-auto pt-4 text-sm text-muted">{a.date === a.updated ? 'Опубликовано' : 'Обновлено'} <time datetime={a.updated}>{fmtDate(a.updated)}</time></p>
           </article>
         </li>
       ))}
     </ul>
   </section>
-  <div class="mt-24"><LeadForm /></div>
-</Base>
+</Page>

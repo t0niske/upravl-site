@@ -1,44 +1,42 @@
 ---
 import Page from '../layouts/Page.astro';
 import LpSection from '../components/LpSection.astro';
-import { cases, recentCases, rub, maskCase, courtOf, SITE_URL } from '../data/site';
+import { cases, recentCases, rub, courtOf, KAD_URL, SITE_URL } from '../data/site';
 import { nb } from '../data/typo';
 import heroBg from '../assets/dela/hero-bg.jpg';
 import '../styles/lp.css';
 
 /**
- * «Дела» блоками (25.11.2026): свежие дела карточками, дела прошлых лет — строками как в прайсе,
- * пояснения (почему нет имён, что значит «списано», нет гарантий) — в частых вопросах. Тексты — с прежней страницы.
+ * «Дела» как у коллег (22.12.2026, решение дизайнера по просьбе Антонца): карточка — полный номер дела, сумма долга,
+ * дата завершения, суд и ссылка на определение в картотеке kad.arbitr.ru. Истории остались только в блоке на главной (там номера скрыты).
+ * Пока прямой ссылки на определение нет (поле pdf в site.ts), кнопка открывает картотеку и копирует номер дела.
  */
 const url = '/dela/';
-type Row = { head: string; big: boolean; text: string; date: string; dateIso: string; debtor: string; court: string; months?: number; number: string };
+type Row = { number: string; debt?: string; date: string; dateIso: string; court: string; months?: number; pdf?: string };
+const dmy = (iso: string) => iso.split('-').reverse().join('.');
 const rows: Row[] = [
-  ...recentCases.map((c) => ({ head: c.title, big: false, text: c.text, date: c.finished.split('-').reverse().join('.'), dateIso: c.finished, debtor: c.debtor, court: courtOf(c.number), months: c.months, number: c.number })),
-  ...cases.map((c) => ({ head: rub(c.amount), big: true, text: 'Суд завершил реализацию имущества и освободил от долгов', date: c.finishedLabel, dateIso: c.finished, debtor: c.debtor, court: 'Арбитражный суд Томской области', number: c.number })),
+  ...recentCases.map((c) => ({ number: c.number, debt: c.debt, date: dmy(c.finished), dateIso: c.finished, court: courtOf(c.number), months: c.months, pdf: c.pdf })),
+  ...cases.map((c) => ({ number: c.number, debt: rub(c.amount), date: c.finished.length > 4 ? dmy(c.finished) : c.finished, dateIso: c.finished, court: courtOf(c.number), pdf: c.pdf })),
 ];
-const all = recentCases.length + cases.length;
-const pastTotal = cases.reduce((s, c) => s + c.amount, 0);
-const description = `${all} завершённых дел о банкротстве граждан: суд освободил от долгов. Свежие дела 2025–2026 и прошлых лет — имена и номера дел скрыты.`;
+const all = rows.length;
+const description = `${all} завершённых дел о банкротстве граждан с номерами: сумма долга, дата завершения и определение суда в картотеке арбитражных дел.`;
 
 const itemList = {
   '@type': 'ItemList',
   name: 'Завершённые дела о банкротстве граждан',
   url: `${SITE_URL}${url}`,
   numberOfItems: all,
-  itemListElement: [
-    ...recentCases.map((c) => `Дело № ${maskCase(c.number)}: ${c.title}`),
-    ...cases.map((c) => `Дело № ${maskCase(c.number)}: списано ${rub(c.amount)}`),
-  ].map((name, i) => ({ '@type': 'ListItem', position: i + 1, name })),
+  itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: `Дело № ${r.number}${r.debt ? `, сумма долга ${r.debt}` : ''}` })),
 };
 
 const faq = [
   {
-    q: 'Почему на сайте нет имён, номеров дел и копий определений?',
-    a: 'В определениях указаны дата рождения, адрес, ИНН и СНИЛС должника. Сведения о банкротстве и так публикуются в ЕФРСБ, но размещать их на коммерческом сайте ради рекламы мы не будем. По полному номеру дела в картотеке видно имя должника, поэтому номера тоже скрыты.',
+    q: 'Как проверить дело?',
+    a: 'Нажмите «Смотреть решение суда» — откроется определение о завершении процедуры на официальном сайте арбитражных судов. Если прямой ссылки нет, кнопка откроет картотеку и скопирует номер дела: вставьте его в поле «Номер дела».',
   },
   {
-    q: 'Что значит «списано»?',
-    a: 'Это сумма требований кредиторов, от исполнения которых суд освободил должника по итогам процедуры. Деньги, вырученные от продажи имущества (если оно было), к этому моменту уже распределены между кредиторами.',
+    q: 'Что значит «освобождён от долгов»?',
+    a: 'Суд завершил процедуру и освободил гражданина от дальнейшего исполнения требований кредиторов. Деньги, вырученные от продажи имущества (если оно было), к этому моменту уже распределены между кредиторами.',
   },
   {
     q: 'Гарантирует ли это результат в моём деле?',
@@ -46,9 +44,8 @@ const faq = [
   },
 ];
 ---
-
 <Page
-  title="Завершённые дела о банкротстве — истории"
+  title="Завершённые дела о банкротстве с номерами"
   description={description}
   h1="Завершённые дела о банкротстве граждан"
   eyebrow="Дела"
@@ -63,54 +60,57 @@ const faq = [
   formText="Расскажите коротко о долгах и имуществе. Перезвоню и скажу, подходит ли вам банкротство."
 >
   <Fragment slot="lead">
-    <p>{nb('Дела, которые я вёл финансовым управляющим и в которых суд освободил граждан от долгов. Имена и номера дел скрыты, чтобы не раскрывать клиентов')}</p>
+    <p>{nb('Дела, которые я вёл финансовым управляющим и в которых суд освободил граждан от долгов. По каждому — номер дела и решение суда на официальном сайте')}</p>
   </Fragment>
 
   <Fragment slot="after">
-    <LpSection id="dela-list" chip="Дела" title="Завершённые дела" lead={`${all} дел, в которых суд освободил граждан от долгов. Номера дел скрыты`} bg="grey">
-      <ul class="dr-list">
-        {rows.map((r) => (
-          <li class="dr">
-            <div class="dr-main">
-              <p class="dr-k">{r.big ? 'Долг списан в размере' : 'Итог'}</p>
-              <p class:list={['dr-head', r.big && 'is-big', 'tnum']}>{r.big ? r.head : nb(r.head)}</p>
-              <p class="dr-text">{nb(r.text)}</p>
-            </div>
-            <div class="dr-card">
-              <div class="dr-pills">
-                <span class="dr-pill tnum">Завершено: <time datetime={r.dateIso}>{r.date}</time></span>
-                <span class="dr-pill is-ok">Освобождён от долгов</span>
-              </div>
-              <dl class="dr-dl">
-                <div><dt>Должник</dt><dd>{r.debtor}</dd></div>
-                <div><dt>Номер дела</dt><dd class="tnum">{maskCase(r.number)}</dd></div>
-                <div><dt>Суд</dt><dd>{nb(r.court)}</dd></div>
-                {r.months && <div><dt>Срок процедуры</dt><dd class="tnum">{r.months}&nbsp;мес.</dd></div>}
-              </dl>
-            </div>
+    <LpSection id="dela-list" chip="Дела" title="Завершённые дела" lead={`${all} дел, в которых суд освободил граждан от долгов`} bg="grey">
+      <ul class="dk-grid">
+        {rows.map((r, i) => (
+          <li class:list={['dk', i === rows.length - 1 && rows.length % 2 === 1 && 'is-last-odd']}>
+            <p class="dk-k">Дело №</p>
+            <p class="dk-n tnum">{r.number}</p>
+            <dl class="dk-dl">
+              {r.debt && <div><dt>Сумма долга</dt><dd class="tnum">{r.debt}</dd></div>}
+              <div><dt>Дата завершения</dt><dd class="tnum"><time datetime={r.dateIso}>{r.date}</time></dd></div>
+              <div class="is-wide"><dt>Суд</dt><dd>{nb(r.court)}</dd></div>
+              {r.months && <div><dt>Срок процедуры</dt><dd class="tnum">{r.months}&nbsp;мес.</dd></div>}
+            </dl>
+            <p class="dk-ok">Суд освободил от долгов</p>
+            {r.pdf
+              ? <a class="dk-btn" href={r.pdf} target="_blank" rel="noopener nofollow">Смотреть решение суда</a>
+              : <a class="dk-btn" href={KAD_URL} target="_blank" rel="noopener nofollow" data-case={r.number} title="Номер дела скопируется — вставьте его в поле «Номер дела»">Найти в картотеке</a>}
+            <p class="dk-src">ссылка на официальный сайт арбитражного суда</p>
           </li>
         ))}
       </ul>
-      <p class="dl-note">{nb('Данные — из определений арбитражных судов о завершении процедуры и освобождении от обязательств. Имена, копии определений и полные номера дел не публикуем, чтобы не раскрывать клиентов')}</p>
+      <p class="dl-note">{nb('Данные — из определений арбитражных судов о завершении процедуры и освобождении от обязательств. Сведения о делах о банкротстве открыты: они публикуются в картотеке арбитражных дел и в Едином федеральном реестре сведений о банкротстве')}</p>
     </LpSection>
   </Fragment>
 </Page>
 
+<script>
+  // «Найти в картотеке»: копируем номер дела, картотека открывается в новой вкладке
+  document.querySelectorAll<HTMLAnchorElement>('a[data-case]').forEach((a) => {
+    a.addEventListener('click', () => { navigator.clipboard?.writeText(a.dataset.case || '').catch(() => {}); });
+  });
+</script>
+
 <style>
-  .dr-list { display: grid; gap: clamp(0.75rem, 1.2vw, 1rem); }
-  .dr { display: grid; gap: 0.75rem; padding: 0.75rem; border-radius: 22px; background: #fff; }
-  @media (min-width: 1024px) { .dr { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: stretch; } }
-  .dr-main { display: flex; flex-direction: column; padding: clamp(0.75rem, 1.4vw, 1.25rem); }
-  .dr-k { font-size: 0.9375rem; color: #7c818a; }
-  .dr-head { margin-top: 0.5rem; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.015em; color: #034b8e; text-wrap: pretty; }
-  .dr-head.is-big { font-weight: 700; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; }
-  .dr-text { margin-top: auto; padding-top: 1rem; font-size: var(--fs-body); line-height: 1.45; color: #5f646d; text-wrap: pretty; }
-  .dr-card { display: flex; flex-direction: column; padding: clamp(1rem, 1.6vw, 1.5rem); border-radius: 16px; background: #f3f4f6; }
-  .dr-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .dr-pill { padding: 0.5rem 0.875rem; border-radius: 999px; background: #fff; font-size: 0.9375rem; line-height: 1.2; color: #5f646d; }
-  .dr-pill.is-ok { background: #034b8e; color: #fff; font-weight: 500; }
-  .dr-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgb(29 30 33 / 0.1); }
-  .dr-dl dt { font-size: 0.875rem; color: #7c818a; }
-  .dr-dl dd { margin-top: 0.25rem; font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.3; color: #1d1e21; }
+  .dk-grid { display: grid; gap: clamp(0.75rem, 1.2vw, 1rem); }
+  @media (min-width: 768px) { .dk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dk.is-last-odd { grid-column: span 2; } }
+  @media (min-width: 1100px) { .dk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .dk.is-last-odd { grid-column: auto; } }
+  .dk { display: flex; flex-direction: column; padding: clamp(1.25rem, 1.8vw, 1.75rem); border-radius: 22px; background: #fff; }
+  .dk-k { font-size: 0.9375rem; color: #7c818a; }
+  .dk-n { margin-top: 0.25rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 2vw, 1.875rem); line-height: 1.1; letter-spacing: -0.02em; color: #034b8e; white-space: nowrap; }
+  .dk-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.875rem 1.25rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgb(29 30 33 / 0.1); }
+  .dk-dl .is-wide { grid-column: 1 / -1; }
+  .dk-dl dt { font-size: 0.875rem; color: #7c818a; }
+  .dk-dl dd { margin-top: 0.25rem; font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1.3; color: #1d1e21; }
+  .dk-ok { align-self: flex-start; margin-top: 1.25rem; padding: 0.4375rem 0.875rem; border-radius: 999px; background: #e6eef8; font-size: 0.9375rem; font-weight: 500; color: #034b8e; }
+  .dk-btn { margin-top: auto; display: block; padding: 0.875rem 1rem; border-radius: 12px; background: #034b8e; color: #fff; text-align: center; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+  .dk-ok + .dk-btn { margin-top: 1.25rem; }
+  .dk-btn:hover { background: #053a6e; }
+  .dk-src { margin-top: 0.5rem; text-align: center; font-size: 0.8125rem; color: #7c818a; }
   .dl-note { margin-top: 1rem; max-width: 48rem; font-size: 0.9375rem; line-height: 1.45; color: #7c818a; }
 </style>

@@ -28,6 +28,8 @@ interface Props {
   related?: { href: string; label: string; text: string }[];
   schema?: Record<string, unknown>[];
   published?: string;
+  /** дата обновления текста; по умолчанию — общая дата сайта */
+  updated?: string;
   ogType?: 'website' | 'article';
   formTitle?: string;
   formText?: string;
@@ -53,7 +55,7 @@ interface Props {
 }
 const {
   title, description, h1, eyebrow, crumbs, facts = [], faq = [], related = [], schema = [],
-  published, ogType = 'website', formTitle, formText, topic, cta = true, expert = false, heroBg, heroPortrait = false, heroStats, faqTitle, ctaHref = '#zayavka', ctaLabel = 'Бесплатная консультация', blog = true, heroBgPos, formSolo = false,
+  published, updated, ogType = 'website', formTitle, formText, topic, cta = true, expert = false, heroBg, heroPortrait = false, heroStats, faqTitle, ctaHref = '#zayavka', ctaLabel = 'Бесплатная консультация', blog = true, heroBgPos, formSolo = false,
 } = Astro.props;
 const allSchema = [...schema, ...(faq.length ? [faqSchema(faq)] : [])];
 // страница из блоков (без сплошного текста) — тогда отметка «Обновлено» уходит в синюю полосу
@@ -117,7 +119,7 @@ const relArticles = knowMenu
     <div class="mx-auto w-full max-w-[100rem] px-4 sm:px-[3.25rem]">
       <div class="pg-grid">
         <div class="prose-legal pg-prose art min-w-0">
-          <Byline published={published} minutes={minutes} />
+          <Byline published={published} updated={updated} minutes={minutes} />
           <Fragment set:html={bodyHtml} />
         </div>
         <aside class="pg-aside" aria-label="Содержание и связь">
@@ -277,6 +279,8 @@ const relArticles = knowMenu
   .art :global(> ol:not(.not-prose) > li::before) { content: counter(art, decimal-leading-zero); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 8px; background: #e6eef8; color: #034b8e; font-family: var(--font-display); font-weight: 700; font-size: 0.8125rem; }
   .art :global(.art-table) { overflow-x: auto; padding: 0.5rem 1.25rem; border-radius: 16px; background: #f3f4f6; }
   .art :global(.art-table table) { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 0.97rem; }
+  /* таблица из двух колонок помещается на телефоне без прокрутки */
+  .art :global(.art-table table:not(:has(th:nth-child(3)))) { min-width: 0; }
   .art :global(.art-table th) { padding: 0.875rem 1rem 0.875rem 0; text-align: left; font-weight: 500; font-size: 0.875rem; color: #7c818a; border-bottom: 1px solid #d9dce1; }
   .art :global(.art-table td) { padding: 0.875rem 1rem 0.875rem 0; vertical-align: top; color: #2a2d33; border-bottom: 1px solid #e3e5e9; }
   .art :global(.art-table tr:last-child td) { border-bottom: 0; }

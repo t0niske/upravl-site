@@ -1,0 +1,45 @@
+---
+/**
+ * Статья блога (21.12.2026): общий каркас поверх Page — дата, разметка Article, строка с нормами закона
+ * и предупреждение о последствиях банкротства. Текст статьи — слот по умолчанию, вступление — слот lead.
+ */
+import Page from './Page.astro';
+import { articleSchema } from '../data/schema';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  /** короткое имя для хлебных крошек */
+  crumb: string;
+  /** нормы, на которых держится текст */
+  norms: string;
+  faq?: { q: string; a: string }[];
+  published?: string;
+  updated?: string;
+}
+const { slug, title, description, h1, crumb, norms, faq = [], published = '2026-12-21', updated = published } = Astro.props;
+const url = `/stati/${slug}/`;
+---
+<Page
+  title={title}
+  description={description}
+  h1={h1}
+  eyebrow="Статья"
+  crumbs={[{ name: crumb, href: url }]}
+  published={published}
+  updated={updated}
+  ogType="article"
+  faq={faq}
+  topic={`Статья: ${crumb}`}
+  schema={[articleSchema({ title: h1, url, description, published, modified: updated })]}
+>
+  <Fragment slot="lead"><p><slot name="lead" /></p></Fragment>
+  <slot />
+  <p class="art-note">
+    <b>Важно:</b> банкротство влечёт негативные последствия, в том числе ограничения на получение кредита и повторное банкротство
+    в течение пяти лет. Предварительно обратитесь к своему кредитору и в МФЦ.
+  </p>
+  <p><small>Нормы: {norms}. Редакция закона на декабрь 2026 года. Статья — общая информация, а не заключение по вашему делу.</small></p>
+</Page>

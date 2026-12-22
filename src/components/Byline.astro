@@ -10,7 +10,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString('ru-RU', { day: 'numer
     ? <span class="bl-i">Проверено: <a href="/ob-upravlyayushchem/">{person.short}</a>, арбитражный управляющий</span>
     : <span class="bl-i">Редакция сайта арбитражного управляющего <span class="bl-nw">{person.short}</span></span>}
   {published && <span class="bl-i">Опубликовано <time datetime={published}>{fmt(published)}</time></span>}
-  <span class="bl-i">Обновлено <time datetime={updated}>{fmt(updated)}</time></span>
+  {updated !== published && <span class="bl-i">Обновлено <time datetime={updated}>{fmt(updated)}</time></span>}
   {minutes && <span class="bl-i">{minutes}&nbsp;мин чтения</span>}
 </p>
 
