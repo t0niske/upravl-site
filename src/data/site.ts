@@ -96,10 +96,10 @@ export type CaseItem = {
 
 /** Завершённые дела. Проверяются по номеру в картотеке kad.arbitr.ru. */
 export const cases: CaseItem[] = [
-  { number: 'А67-3303/2021', amount: 3326575, finished: '2022-02-15', finishedLabel: '15 февраля 2022', debtor: 'гражданин' },
-  { number: 'А67-8326/2021', amount: 2791442, finished: '2022-05-06', finishedLabel: '6 мая 2022', debtor: 'гражданин' },
-  { number: 'А67-9850/2020', amount: 14204473, finished: '2021-12-02', finishedLabel: '2 декабря 2021', debtor: 'гражданин' },
-  { number: 'А67-5022/2020', amount: 2613849, finished: '2021-08-27', finishedLabel: '27 августа 2021', debtor: 'гражданин' },
+  { number: 'А67-3303/2021', amount: 3326575, finished: '2022-02-15', finishedLabel: '15 февраля 2022', debtor: 'гражданин', pdf: 'https://kad.arbitr.ru/Document/Pdf/4ca849da-36a9-4afe-9771-8687541fa7dc/c218aa2e-f4c9-4e6a-82cf-4c3cd9600113/A67-3303-2021_20220215_Opredelenie.pdf?isAddStamp=True' },
+  { number: 'А67-8326/2021', amount: 2791442, finished: '2022-05-06', finishedLabel: '6 мая 2022', debtor: 'гражданин', pdf: 'https://kad.arbitr.ru/Document/Pdf/da44e7e8-840d-4629-ad12-b94a16ca347e/9248ae77-7a0e-480e-bbd2-b54afc492551/A67-8326-2021_20220506_Opredelenie.pdf?isAddStamp=True' },
+  { number: 'А67-9850/2020', amount: 14204473, finished: '2021-12-02', finishedLabel: '2 декабря 2021', debtor: 'гражданин', pdf: 'https://kad.arbitr.ru/Document/Pdf/a32c32e4-ffd3-4836-9581-4206a289def6/bc3196bc-cff6-47f7-95cb-b3deecd72381/A67-9850-2020_20211202_Opredelenie.pdf?isAddStamp=True' },
+  { number: 'А67-5022/2020', amount: 2613849, finished: '2021-08-27', finishedLabel: '27 августа 2021', debtor: 'гражданин', pdf: 'https://kad.arbitr.ru/Document/Pdf/a6a0591c-10c8-4a4e-b408-ad79d5782a1f/4486d5a6-6146-4691-9a7a-379d479b0e34/A67-5022-2020_20210827_Opredelenie.pdf?isAddStamp=True' },
   { number: 'А67-2702/2017', amount: 14955006, finished: '2019', finishedLabel: '2019', debtor: 'гражданин' },
   { number: 'А67-5442/2015', amount: 46289387, finished: '2019', finishedLabel: '2019', debtor: 'гражданин (ИП)' },
   { number: 'А67-1160/2016', amount: 116540735, finished: '2018', finishedLabel: '2018', debtor: 'гражданин' },
