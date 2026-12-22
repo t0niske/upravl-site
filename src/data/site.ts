@@ -101,8 +101,8 @@ export const cases: CaseItem[] = [
   { number: 'А67-9850/2020', amount: 14204473, finished: '2021-12-02', finishedLabel: '2 декабря 2021', debtor: 'гражданин', pdf: 'https://kad.arbitr.ru/Document/Pdf/a32c32e4-ffd3-4836-9581-4206a289def6/bc3196bc-cff6-47f7-95cb-b3deecd72381/A67-9850-2020_20211202_Opredelenie.pdf?isAddStamp=True' },
   { number: 'А67-5022/2020', amount: 2613849, finished: '2021-08-27', finishedLabel: '27 августа 2021', debtor: 'гражданин', pdf: 'https://kad.arbitr.ru/Document/Pdf/a6a0591c-10c8-4a4e-b408-ad79d5782a1f/4486d5a6-6146-4691-9a7a-379d479b0e34/A67-5022-2020_20210827_Opredelenie.pdf?isAddStamp=True' },
   { number: 'А67-2702/2017', amount: 14955006, finished: '2019-04-03', finishedLabel: '3 апреля 2019', debtor: 'гражданин', pdf: 'https://kad.arbitr.ru/Document/Pdf/3324b8a5-d3dd-4456-b105-5e58c0f8dad2/37d6f0d9-9f8b-4575-a263-15c8f6d6c387/A67-2702-2017_20190403_Opredelenie.pdf?isAddStamp=True' },
-  { number: 'А67-5442/2015', amount: 46289387, finished: '2019', finishedLabel: '2019', debtor: 'гражданин (ИП)' },
-  { number: 'А67-1160/2016', amount: 116540735, finished: '2018', finishedLabel: '2018', debtor: 'гражданин' },
+  { number: 'А67-5442/2015', amount: 46289387, finished: '2019-09-18', finishedLabel: '18 сентября 2019', debtor: 'гражданин (ИП)', pdf: 'https://kad.arbitr.ru/Document/Pdf/3697d764-c081-41d9-9397-579d6da831da/ceea7a9d-e444-412a-8644-358af5f140b6/A67-5442-2015_20190918_Opredelenie.pdf?isAddStamp=True' },
+  { number: 'А67-1160/2016', amount: 116540735, finished: '2018-09-27', finishedLabel: '27 сентября 2018', debtor: 'гражданин', pdf: 'https://kad.arbitr.ru/Document/Pdf/c83873d9-b17b-4d91-8038-07aa987a084d/216b1fe9-f003-44be-9bc2-4a939d77b720/A67-1160-2016_20180927_Opredelenie.pdf?isAddStamp=True' },
   { number: 'А67-2085/2016', amount: 54119373, finished: '2017', finishedLabel: '2017', debtor: 'гражданин' },
 ];
 
